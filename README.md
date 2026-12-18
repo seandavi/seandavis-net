@@ -96,10 +96,11 @@ wrangler.jsonc           # Cloudflare Workers deploy config (see DEPLOY.md)
   Citations and math render natively; `rendering-citations-in-astro.md` is the (draft) rendering
   fixture. Fenced code is highlighted by Shiki.
 - **Programs:** one YAML file per program in `src/content/programs/` (`bioconductor`, `open-data`,
-  `microbiome`, `cfde`, `agents`, `teaching`, `cancer-center`, `community`). A program is the
+  `microbiome`, `cfde`, `agents`, `teaching`, `cancer-center`, `lists`). A program is the
   unit people ask about ("the Bioconductor work"). It has a `name`, a `summary` (homepage and
   `/projects`), an optional `description` (`/projects` only), an optional standing `role`, an
-  `order`, and `grants`: grant numbers that are looked up in `src/data/cv/grants.json` for the
+  `order`, an optional `shelf: true` (a grouping that isn't a line of work, like the reference
+  lists: shown, not counted as a program), and `grants`: grant numbers that are looked up in `src/data/cv/grants.json` for the
   role and RePORTER link. A grant that has dropped out of the CV export is skipped silently.
 - **Projects:** one YAML file per project in `src/content/projects/`. A project is what a person
   would name (OmicIDX), not a repository; `repos` lists the repositories behind it. Every project
@@ -108,7 +109,18 @@ wrangler.jsonc           # Cloudflare Workers deploy config (see DEPLOY.md)
   and the rest as compact rows, with a filter on `kind`. The homepage lists the programs and names
   each one's `featured` projects from the *same* collection, so the two can't drift.
   `status: offline` keeps an entry on record without rendering it anywhere. Adding a project is
-  one new file; no page edits. Only public work is listed. Optional fields, all from public data:
+  one new file; no page edits. Only public work is listed.
+  - `kind` is what you get when you follow the link: `package` (installed from Bioconductor, CRAN
+    or PyPI), `data` (a dataset or database), `app` (hosted, opened in a browser),
+    `infrastructure` (a service or pipeline other things run on), `tool` (other software you run
+    or adapt), `list`, `writing` (a book or paper), `course`.
+  - `also: [program, …]` cross-lists a project as a row under other programs ("Also relevant,
+    from other programs"). It still counts once, under its own program.
+  - A program with more than ten non-featured projects gets kind subheadings on `/projects`.
+  - The `/projects` kind filter is a radio group; the choice is kept in `?kind=<kind>`, so
+    `/projects/?kind=package` is a link you can share. Without JavaScript everything shows.
+
+  Optional fields, all from public data:
   - `repos: [owner/name, …]`: the first is canonical, and its star count from
     `src/data/github-stats.json` shows in the meta line when it is 10 or more and there are no
     Bioconductor download stats. `npm run update:github-stats` rewrites the JSON for every repo
@@ -123,9 +135,11 @@ wrangler.jsonc           # Cloudflare Workers deploy config (see DEPLOY.md)
     Author/Maintainer, GitHub ownership and commit history, or the CV. Leave it out when the
     record doesn't settle it. Shown on `/projects` as Creator / Maintainer / Co-maintainer /
     Contributor.
-  - `lifecycle`: `active` (default) `| maintained-elsewhere | retired`, plus optional
+  - `lifecycle`: `active` (default) `| experimental | maintained-elsewhere | retired`, plus optional
     `successor: { name, url }`. Set only on hard evidence: Bioconductor deprecation or removal, an
-    archived repo, or an explicit README statement; never from inactivity. Non-active entries get
+    archived repo, or an explicit README statement; never from inactivity. `experimental` is for
+    work whose own repo calls it an experiment, a proof of concept, or a reference
+    implementation; it can't be `featured`. Non-active entries get
     a badge on `/projects`; `retired` ones move to a "Retired" group at the bottom and drop out of
     their program.
   - `paper: { title, url }`: the paper to cite (DOI link), from the package CITATION or the CV.
