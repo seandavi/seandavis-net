@@ -2,7 +2,7 @@
 title: "seqsniff: what is this sequencing library, really?"
 date: 2026-12-18
 description: "Archive labels for sequencing runs are often wrong. A small tool that reads the first 3,000 reads of a run and says what the library really is, and how I checked that it works."
-draft: true
+draft: false
 aiAssistance: "Built and drafted agentically (Claude Code) from Sean's direction over one working session, including the benchmark labeling described in the post; exclude from future voice-corpus analysis."
 ---
 
