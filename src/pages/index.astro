@@ -12,6 +12,7 @@ import { getVisiblePosts, formatDate } from '../lib/blog';
 // shows the program, names its featured projects, and links to the rest.
 const projects = await liveProjects();
 const programs = await programBlocks(projects);
+const programCount = programs.filter((b) => !b.program.shelf).length;
 
 // The "Latest notes" strip is fed from the newest published, non-archived
 // notes, so it can't go stale the way a hand-edited news list does.
@@ -34,11 +35,13 @@ const latest = (await getVisiblePosts())
           <li>Associate Director for Informatics and Data Science, University of Colorado Cancer Center</li>
         </ul>
         <p class="lede">
-          I build shared infrastructure for biomedical research: open-source software, public data
-          resources, and more recently AI agents that help researchers find and use them. The work
-          falls into {programs.length} programs, listed below. The oldest goes back almost twenty years.
+          I build shared infrastructure for biomedical research. That includes Bioconductor packages
+          such as GEOquery, published in 2007 and still in wide use; OmicIDX, an open index of public
+          sequencing metadata; the evaluation of the NIH Common Fund Data Ecosystem; and, more
+          recently, AI agents that help researchers find and use all of it.
         </p>
         <div class="actions">
+          <a href="/projects">All {projects.length} projects</a>
           <a href="/files/CV.pdf">CV ({cvDate})</a>
           <a href="https://scholar.google.co.uk/citations?user=hLFc29kAAAAJ">Google Scholar</a>
           <a href="https://orcid.org/0000-0002-8991-6458">ORCID</a>
@@ -68,7 +71,7 @@ const latest = (await getVisiblePosts())
       <div class="sec-head">
         <h2>Programs</h2>
         <div class="note">
-          {projects.length} projects in {programs.length} programs. <a href="/projects">The full directory</a> lists every one.
+          {projects.length} projects in {programCount} programs. <a href="/projects">The full directory</a> lists every one.
         </div>
       </div>
       <div class="catalog">
