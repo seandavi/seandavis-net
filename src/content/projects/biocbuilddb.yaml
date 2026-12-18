@@ -1,0 +1,10 @@
+name: 'BiocBuildDB'
+description: 'A longitudinal database of Bioconductor build reports, with a companion time series of r-universe builds.'
+url: https://seandavi.github.io/BiocBuildDB/
+linkLabel: Docs
+home: GitHub
+role: created
+program: bioconductor
+kind: data
+order: 130
+repos: [seandavi/BiocBuildDB, seandavi/bioc-r-universe-build-db]

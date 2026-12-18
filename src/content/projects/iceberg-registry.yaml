@@ -1,0 +1,10 @@
+name: 'iceberg-registry'
+description: 'A registry of anonymous-read Apache Iceberg lakes: discovery, measured conformance, and query construction.'
+url: https://github.com/seandavi/iceberg-registry
+linkLabel: GitHub
+home: GitHub
+role: created
+program: open-data
+kind: data
+order: 45
+repos: [seandavi/iceberg-registry]

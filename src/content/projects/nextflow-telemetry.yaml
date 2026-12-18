@@ -3,7 +3,8 @@ description: Observability and web callbacks for Nextflow workflows.
 url: https://github.com/seandavi/nextflow_telemetry
 linkLabel: GitHub
 home: GitHub
-stars: 5
-group: bioc
-order: 30
 role: created
+program: microbiome
+kind: infrastructure
+order: 40
+repos: [seandavi/nextflow_telemetry]

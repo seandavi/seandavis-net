@@ -1,0 +1,10 @@
+name: 'cmgdr'
+description: 'A low-level R client for public curatedMetagenomicData releases.'
+url: https://seandavi.github.io/cmgdr/
+linkLabel: Docs
+home: GitHub
+role: created
+program: microbiome
+kind: package
+order: 35
+repos: [seandavi/cmgdr]

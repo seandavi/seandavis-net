@@ -1,0 +1,10 @@
+name: 'vault-mcp'
+description: 'An MCP server that exposes a markdown vault as agent memory.'
+url: https://github.com/seandavi/vault-mcp
+linkLabel: GitHub
+home: GitHub
+role: created
+program: agents
+kind: tool
+order: 65
+repos: [seandavi/vault-mcp]

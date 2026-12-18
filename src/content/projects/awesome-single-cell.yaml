@@ -5,8 +5,9 @@ description: >-
 url: https://github.com/seandavi/awesome-single-cell
 linkLabel: GitHub
 home: GitHub
-stars: 3789
-group: flagship
-homepage: 70
-order: 70
 role: created
+program: community
+kind: list
+featured: true
+order: 10
+repos: [seandavi/awesome-single-cell]

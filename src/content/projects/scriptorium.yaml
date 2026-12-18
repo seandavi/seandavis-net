@@ -3,7 +3,9 @@ description: Coordinated AI capabilities for manuscripts, grants, and review.
 url: https://seandavi.github.io/scriptorium/
 linkLabel: Docs
 home: GitHub
-stars: 3
-group: ai
-order: 20
 role: created
+program: agents
+kind: tool
+featured: true
+order: 30
+repos: [seandavi/scriptorium]

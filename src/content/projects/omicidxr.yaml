@@ -1,0 +1,10 @@
+name: 'omicidxr'
+description: 'R clients for the OmicIDX metadata resources.'
+url: https://seandavi.github.io/omicidxr/
+linkLabel: Docs
+home: GitHub
+role: created
+program: open-data
+kind: package
+order: 20
+repos: [seandavi/omicidxr, seandavi/romicidx]

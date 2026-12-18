@@ -1,0 +1,10 @@
+name: 'bioc-build'
+description: 'A standalone Bioconductor package build system on GitHub Actions, driven by configuration.'
+url: https://github.com/seandavi/bioc-build
+linkLabel: GitHub
+home: GitHub
+role: created
+program: bioconductor
+kind: infrastructure
+order: 105
+repos: [seandavi/bioc-build]

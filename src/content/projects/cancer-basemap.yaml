@@ -1,0 +1,10 @@
+name: 'Cancer Basemap'
+description: 'Population cancer data as Apache Iceberg tables keyed on geography and time, with per-center catchment profiles built on its releases.'
+url: https://seandavi.github.io/catchment-profiles/
+linkLabel: Open
+home: GitHub
+role: created
+program: cancer-center
+kind: data
+order: 25
+repos: [seandavi/cancer-basemap, seandavi/catchment-profiles]

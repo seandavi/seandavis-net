@@ -1,0 +1,10 @@
+name: 'scip-r'
+description: 'A static code-intelligence indexer for R packages: every definition and call site, from source, without installing anything.'
+url: https://github.com/seandavi/scip-r
+linkLabel: GitHub
+home: GitHub
+role: created
+program: bioconductor
+kind: tool
+order: 135
+repos: [seandavi/scip-r]

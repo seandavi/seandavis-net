@@ -6,7 +6,9 @@ url: https://cfde-atlas.cancerdatasci.org
 linkLabel: Open
 home: cancerdatasci.org
 meta: NIH Common Fund
-group: flagship
-homepage: 40
-order: 40
 role: created
+program: cfde
+kind: app
+featured: true
+order: 10
+repos: [seandavi/cfde-atlas]

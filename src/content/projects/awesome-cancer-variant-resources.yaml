@@ -3,7 +3,8 @@ description: A community list of cancer clinical knowledge bases and databases.
 url: https://github.com/seandavi/awesome-cancer-variant-resources
 linkLabel: GitHub
 home: GitHub
-stars: 335
-group: bioc
-order: 20
 role: created
+program: community
+kind: list
+order: 20
+repos: [seandavi/awesome-cancer-variant-resources]

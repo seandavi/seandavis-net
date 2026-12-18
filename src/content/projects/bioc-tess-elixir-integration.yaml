@@ -1,0 +1,10 @@
+name: 'Bioconductor training in TeSS'
+description: 'Bioconductor training resources converted to Bioschemas metadata for the ELIXIR TeSS training registry.'
+url: https://github.com/seandavi/bioc-tess-elixir-integration
+linkLabel: GitHub
+home: GitHub
+role: created
+program: bioconductor
+kind: data
+order: 140
+repos: [seandavi/bioc-tess-elixir-integration]

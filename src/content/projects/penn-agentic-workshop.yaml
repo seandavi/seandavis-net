@@ -1,0 +1,10 @@
+name: 'Agentic AI workshop, Penn Epigenetics Institute'
+description: 'Exercises and materials from a workshop taught in September 2026.'
+url: https://seandavi.github.io/2026-penn-epigen-agentic-workshop/
+linkLabel: Materials
+home: GitHub
+role: created
+program: teaching
+kind: course
+order: 45
+repos: [seandavi/2026-penn-epigen-agentic-workshop]

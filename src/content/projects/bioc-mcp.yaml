@@ -1,0 +1,11 @@
+name: 'bioc-mcp'
+description: 'A read-only MCP server and REST API for Bioconductor: package build, check and propagation state, and release information.'
+url: https://github.com/seandavi/bioc-mcp
+linkLabel: GitHub
+home: GitHub
+role: created
+program: bioconductor
+kind: infrastructure
+featured: true
+order: 25
+repos: [seandavi/bioc-mcp]

@@ -1,0 +1,10 @@
+name: 'taxonset-db'
+description: 'A curated, versioned database of taxon sets with harmonized taxon names and per-set provenance.'
+url: https://github.com/seandavi/taxonset-db
+linkLabel: GitHub
+home: GitHub
+role: created
+program: microbiome
+kind: data
+order: 55
+repos: [seandavi/taxonset-db]

@@ -11,5 +11,6 @@ paper:
     GenomicSuperSignature facilitates interpretation of RNA-seq experiments through robust,
     efficient comparison to public databases
   url: https://doi.org/10.1038/s41467-022-31411-3
-group: bioc
-order: 12
+program: bioconductor
+kind: package
+order: 70

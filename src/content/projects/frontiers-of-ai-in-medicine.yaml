@@ -1,0 +1,10 @@
+name: 'Frontiers of AI in Medicine'
+description: 'A course for medical students at CU Anschutz. Lecture slides and materials are in the talks archive.'
+url: https://talks.seandavis.net
+linkLabel: Lectures
+home: CU Anschutz
+role: created
+program: teaching
+kind: course
+featured: true
+order: 10

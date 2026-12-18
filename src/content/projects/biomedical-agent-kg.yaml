@@ -3,7 +3,8 @@ description: A knowledge graph of biomedical LLM agent systems.
 url: https://biomed-agents.cancerdatasci.org
 linkLabel: Open
 home: cancerdatasci.org
-stars: 9
-group: bioc
-order: 60
 role: created
+program: agents
+kind: app
+order: 80
+repos: [seandavi/biomedical-agent-kg]

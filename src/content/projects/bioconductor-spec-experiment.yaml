@@ -1,0 +1,10 @@
+name: 'bioconductor-spec-experiment'
+description: 'Six agent-built Python ports of Bioconductor''s IRanges and GRanges, each made with a different process, to compare the processes.'
+url: https://github.com/seandavi/bioconductor-spec-experiment
+linkLabel: GitHub
+home: GitHub
+role: created
+program: bioconductor
+kind: writing
+order: 150
+repos: [seandavi/bioconductor-spec-experiment]

@@ -6,5 +6,7 @@ home: Bioconductor
 bioc: methylumi
 # DESCRIPTION: Sean Davis is first author and Maintainer.
 role: created
-group: bioc
-order: 15
+program: bioconductor
+kind: package
+order: 75
+repos: [seandavi/methylumi]

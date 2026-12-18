@@ -10,5 +10,6 @@ role: contributed
 paper:
   title: 'SRAdb: query and use public next-generation sequencing data from within R'
   url: https://doi.org/10.1186/1471-2105-14-19
-group: bioc
-order: 13
+program: bioconductor
+kind: package
+order: 60

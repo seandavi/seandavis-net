@@ -1,0 +1,10 @@
+name: 'cdsci-lake'
+description: 'A shared data lake of biomedical reference sources, including NIH RePORTER, iCite, ClinicalTrials.gov, PMC, and OpenAlex.'
+url: https://github.com/seandavi/cdsci-lake
+linkLabel: GitHub
+home: GitHub
+role: created
+program: open-data
+kind: infrastructure
+order: 50
+repos: [seandavi/cdsci-lake]

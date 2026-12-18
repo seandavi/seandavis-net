@@ -1,0 +1,10 @@
+name: 'quarto-livefigures'
+description: 'Editable, version-controlled figures for Quarto in formats agents can author, such as Excalidraw, Vega-Lite, and Graphviz.'
+url: https://livefigures.seandavis.net
+linkLabel: Docs
+home: GitHub
+role: created
+program: agents
+kind: tool
+order: 55
+repos: [seandavi/quarto-livefigures]

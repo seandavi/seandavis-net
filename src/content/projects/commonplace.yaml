@@ -1,0 +1,11 @@
+name: 'commonplace'
+description: 'Shared, durable memory for coding agents across projects and machines, over MCP and a CLI.'
+url: https://github.com/seandavi/commonplace
+linkLabel: GitHub
+home: GitHub
+role: created
+program: agents
+kind: tool
+featured: true
+order: 10
+repos: [seandavi/commonplace]

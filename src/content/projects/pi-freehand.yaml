@@ -1,0 +1,11 @@
+name: 'pi-freehand'
+description: 'A minimal mode for the pi coding agent: one bash tool, a short prompt, and a meter that rolls up usage from nested runs.'
+url: https://github.com/seandavi/pi-freehand
+linkLabel: GitHub
+home: GitHub
+role: created
+program: agents
+kind: tool
+featured: true
+order: 20
+repos: [seandavi/pi-freehand]

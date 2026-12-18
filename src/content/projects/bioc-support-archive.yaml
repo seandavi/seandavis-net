@@ -1,0 +1,10 @@
+name: 'Bioconductor support archive'
+description: 'A static, searchable, read-only archive of support.bioconductor.org.'
+url: https://bioc-support-archive.seandavi.workers.dev
+linkLabel: Open
+home: GitHub
+role: created
+program: bioconductor
+kind: app
+order: 115
+repos: [seandavi/bioc-support-archive]

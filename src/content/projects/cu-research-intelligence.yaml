@@ -1,0 +1,10 @@
+name: 'cu-research-intelligence'
+description: 'A research-intelligence pipeline over OpenAlex, with a dashboard, API, and full-text search for the cancer center.'
+url: https://github.com/seandavi/cu-research-intelligence
+linkLabel: GitHub
+home: GitHub
+role: created
+program: cancer-center
+kind: infrastructure
+order: 40
+repos: [seandavi/cu-research-intelligence]

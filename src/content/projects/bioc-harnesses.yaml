@@ -1,0 +1,10 @@
+name: 'bioc-harnesses'
+description: 'Agentic coding harnesses for Bioconductor maintainers, analysts, and the core team.'
+url: https://github.com/seandavi/bioc-harnesses
+linkLabel: GitHub
+home: GitHub
+role: created
+program: bioconductor
+kind: tool
+order: 145
+repos: [seandavi/bioc-harnesses]

@@ -1,0 +1,10 @@
+name: 'pi-crucible'
+description: 'Turns a GitHub issue into a reviewed pull request with a loop of coding agents: spec, implement, review, revise.'
+url: https://github.com/seandavi/pi-crucible
+linkLabel: GitHub
+home: GitHub
+role: created
+program: agents
+kind: tool
+order: 45
+repos: [seandavi/pi-crucible]

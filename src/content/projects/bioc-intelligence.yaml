@@ -1,0 +1,10 @@
+name: 'bioc-intelligence'
+description: 'Research-intelligence and impact analytics for the Bioconductor ecosystem.'
+url: https://github.com/seandavi/bioc-intelligence
+linkLabel: GitHub
+home: GitHub
+role: created
+program: bioconductor
+kind: data
+order: 125
+repos: [seandavi/bioc-intelligence]

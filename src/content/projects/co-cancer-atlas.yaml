@@ -1,0 +1,10 @@
+name: 'co-cancer-atlas'
+description: 'Chat-first exploration of public Colorado cancer data.'
+url: https://github.com/seandavi/co-cancer-atlas
+linkLabel: GitHub
+home: GitHub
+role: created
+program: cancer-center
+kind: app
+order: 50
+repos: [seandavi/co-cancer-atlas]

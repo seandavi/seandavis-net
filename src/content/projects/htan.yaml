@@ -1,0 +1,10 @@
+name: 'HTAN'
+description: 'An R client for Human Tumor Atlas Network open-access data, with metadata queried through DuckDB.'
+url: https://seandavi.github.io/HTAN/
+linkLabel: Docs
+home: Bioconductor
+role: created
+program: bioconductor
+kind: package
+order: 35
+repos: [seandavi/HTAN]

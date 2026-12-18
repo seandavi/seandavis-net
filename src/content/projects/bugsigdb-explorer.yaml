@@ -1,0 +1,11 @@
+name: 'BugSigDB Explorer'
+description: 'Taxon, condition, and study pages, a REST API, and an MCP server over BugSigDB microbial signatures.'
+url: https://bugsigdb-poc.cancerdatasci.org
+linkLabel: Open
+home: cancerdatasci.org
+role: created
+program: microbiome
+kind: app
+featured: true
+order: 20
+repos: [seandavi/bugsigdb-app]

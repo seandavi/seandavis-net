@@ -3,6 +3,8 @@ description: Spec-first, ontology-grounded reproduction of sample-level metadata
 url: https://github.com/seandavi/metacurator
 linkLabel: GitHub
 home: GitHub
-group: bioc
-order: 50
 role: created
+program: open-data
+kind: tool
+order: 30
+repos: [seandavi/metacurator]

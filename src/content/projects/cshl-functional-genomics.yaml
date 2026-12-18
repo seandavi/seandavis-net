@@ -1,0 +1,8 @@
+name: 'Statistical Methods for Functional Genomics'
+description: 'The Cold Spring Harbor Laboratory summer course, where I have been an instructor and organizer since 2013.'
+url: https://meetings.cshl.edu/courses.aspx?course=C-DATA
+linkLabel: Course
+home: Cold Spring Harbor Laboratory
+program: teaching
+kind: course
+order: 30

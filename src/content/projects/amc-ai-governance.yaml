@@ -1,0 +1,10 @@
+name: 'Implementing AI at an Academic Medical Center'
+description: 'A working book on AI governance and adoption in academic medicine.'
+url: https://seandavi.github.io/amc-ai-governance/
+linkLabel: Read
+home: GitHub
+role: created
+program: teaching
+kind: writing
+order: 35
+repos: [seandavi/amc-ai-governance]

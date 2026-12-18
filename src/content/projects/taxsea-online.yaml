@@ -1,0 +1,10 @@
+name: 'TaxSEA online'
+description: 'A web service for taxon set enrichment analysis.'
+url: https://taxsea-online.seandavi.workers.dev
+linkLabel: Open
+home: GitHub
+role: created
+program: microbiome
+kind: app
+order: 50
+repos: [seandavi/taxsea-online]

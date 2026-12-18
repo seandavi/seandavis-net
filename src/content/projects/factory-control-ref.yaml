@@ -1,0 +1,10 @@
+name: 'factory-control-ref'
+description: 'A reference control plane for a one-person software factory built on GitHub issues and pi agents.'
+url: https://github.com/seandavi/factory-control-ref
+linkLabel: GitHub
+home: GitHub
+role: created
+program: agents
+kind: tool
+order: 70
+repos: [seandavi/factory-control-ref]
