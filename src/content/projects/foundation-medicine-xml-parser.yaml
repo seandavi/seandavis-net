@@ -1,0 +1,10 @@
+name: 'foundation-medicine-xml-parser'
+description: 'A small XML-to-CSV parser for Foundation Medicine reports.'
+url: https://github.com/seandavi/foundation-medicine-xml-parser
+linkLabel: GitHub
+home: GitHub
+role: created
+program: cancer-center
+kind: tool
+order: 60
+repos: [seandavi/foundation-medicine-xml-parser]

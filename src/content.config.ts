@@ -39,14 +39,41 @@ const blog = defineCollection({
     }),
 });
 
+// Programs — the handful of lines of work everything else hangs off. A program
+// is the unit people ask about ("the Bioconductor work"); a project belongs to
+// exactly one. The file name is the slug projects refer to and the anchor on
+// /projects (`/projects#bioconductor`).
+const programs = defineCollection({
+  loader: glob({ pattern: '**/*.yaml', base: './src/content/programs' }),
+  schema: z.object({
+    name: z.string(),
+    // One or two sentences, shown on the homepage and at the top of the program's section.
+    summary: z.string(),
+    // A further paragraph, shown only on /projects.
+    description: z.string().optional(),
+    // A standing role that is not a grant role: "Associate Director for…".
+    role: z.string().optional(),
+    // Grant numbers as they appear in src/data/cv/grants.json. The grant's
+    // role and RePORTER link come from that file; a number that has dropped out
+    // of it (the grant ended) is skipped, not an error.
+    grants: z.array(z.string()).default([]),
+    // A shelf is a grouping that isn't a line of work (the reference lists). It
+    // renders like a program but isn't counted as one.
+    shelf: z.boolean().default(false),
+    // Lower sorts first, on the homepage and on /projects.
+    order: z.number(),
+  }),
+});
+
 // Projects — the single source of truth for the project directory. `/projects`
-// renders every live entry; the homepage renders the entries that carry a `homepage`
-// rank, in that order, from the same data, so the two can't drift. Adding a project means adding one YAML file.
+// renders every live entry under its program; the homepage names each program's
+// `featured` entries, from the same data, so the two can't drift. Adding a
+// project means adding one YAML file.
 const projects = defineCollection({
   loader: glob({ pattern: '**/*.yaml', base: './src/content/projects' }),
   schema: z.object({
     name: z.string(),
-    // Shown verbatim on both the homepage and /projects.
+    // Shown verbatim on /projects.
     description: z.string(),
     url: z.string().url(),
     // Call-to-action wording — "Docs" for documentation sites, "Open" for apps.
@@ -55,8 +82,11 @@ const projects = defineCollection({
     home: z.string(),
     // Optional qualifier rendered after the home badge.
     meta: z.string().optional(),
-    // GitHub stars; shown only when there are no Bioconductor download stats.
-    stars: z.number().optional(),
+    // GitHub repositories behind the project, as owner/name. A project is what
+    // a person would name (OmicIDX), which is often several repos. The first is
+    // canonical: its star count (src/data/github-stats.json, refreshed by
+    // `npm run update:github-stats`) is the one shown.
+    repos: z.array(z.string().regex(/^[\w.-]+\/[\w.-]+$/)).default([]),
     // Bioconductor package name. Usage comes from src/data/bioc-stats.json,
     // refreshed by `npm run update:bioc-stats`; the build never fetches.
     bioc: z.string().optional(),
@@ -67,17 +97,33 @@ const projects = defineCollection({
     // Set only on hard evidence (Bioconductor deprecation/removal, an archived
     // repo, an explicit README statement), never inferred from inactivity.
     // `retired` entries render in their own group at the bottom of /projects.
-    lifecycle: z.enum(['active', 'maintained-elsewhere', 'retired']).default('active'),
+    // `experimental` is for work that calls itself an experiment, a proof of
+    // concept, or a reference implementation; it gets a badge and can't be featured.
+    lifecycle: z
+      .enum(['active', 'experimental', 'maintained-elsewhere', 'retired'])
+      .default('active'),
     // Where the work continues, linked from the lifecycle badge.
     successor: z.object({ name: z.string(), url: z.string().url() }).optional(),
     // The paper to cite, with a DOI link.
     paper: z.object({ title: z.string(), url: z.string().url() }).optional(),
-    group: z.enum(['flagship', 'apps', 'ai', 'bioc']),
-    // Homepage selection and order, the one place it is decided: present means
-    // "show on the homepage", lower sorts first. Flagship entries render as the
-    // Selected work list, the rest as a short card grid. /projects ignores it.
-    homepage: z.number().optional(),
-    // Lower sorts first; ties fall back to name.
+    // The one program this belongs to: a file name in src/content/programs.
+    // Checked in src/lib/projects.ts, so a typo fails the build.
+    program: z.string(),
+    // Other programs to cross-list it under, as a plain row. bioc-mcp is
+    // Bioconductor's, and it is also agent tooling. Use sparingly.
+    also: z.array(z.string()).default([]),
+    // What you get when you follow the link, independent of topic; /projects
+    // filters on it. package: installed from a package repository (Bioconductor,
+    // CRAN, PyPI). data: a dataset or database you query or download. app:
+    // something hosted that you open in a browser. infrastructure: a service or
+    // pipeline that other things run on. tool: software you run or adapt that
+    // is none of the above (CLIs, extensions, agent skills). list: a curated
+    // list. writing: a book or paper. course: a course or workshop materials.
+    kind: z.enum(['package', 'data', 'app', 'infrastructure', 'tool', 'list', 'writing', 'course']),
+    // Featured entries get the full two-column treatment on /projects and are
+    // named under their program on the homepage. Keep it to a few per program.
+    featured: z.boolean().default(false),
+    // Lower sorts first within a program; ties fall back to name.
     order: z.number().default(100),
     // `offline` entries are kept for the record but rendered nowhere. Flip back
     // to `live` once the host is reachable again.
@@ -85,4 +131,4 @@ const projects = defineCollection({
   }),
 });
 
-export const collections = { blog, projects };
+export const collections = { blog, programs, projects };

@@ -1,0 +1,11 @@
+name: 'bioconductor.org infrastructure'
+description: 'How bioconductor.org is built and served, the 2026 move to new web infrastructure, and the decisions behind it.'
+url: https://seandavi.github.io/bioc-infrastructure/
+linkLabel: Docs
+home: GitHub
+role: created
+program: bioconductor
+kind: infrastructure
+featured: true
+order: 20
+repos: [seandavi/bioc-infrastructure]

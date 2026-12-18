@@ -1,0 +1,10 @@
+name: PeakWhere
+description: 'Browser-only annotation of peaks against a gene annotation: the split across promoter, UTR, exon, intron, and intergenic regions, one bar per file. Built by agents from a spec.'
+url: https://seandavi.github.io/peakwhere/
+linkLabel: Open
+home: GitHub
+role: created
+program: agents
+kind: app
+order: 76
+repos: [seandavi/peakwhere]

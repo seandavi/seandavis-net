@@ -1,0 +1,11 @@
+name: 'curatedMetagenomicsNextflow'
+description: 'The Nextflow workflows that process data for curatedMetagenomicData.'
+url: https://github.com/seandavi/curatedMetagenomicsNextflow
+linkLabel: GitHub
+home: GitHub
+role: created
+program: microbiome
+kind: infrastructure
+repos: [seandavi/curatedMetagenomicsNextflow]
+featured: true
+order: 20

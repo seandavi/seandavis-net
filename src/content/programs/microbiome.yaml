@@ -1,0 +1,10 @@
+name: Microbiome data and tools
+summary: >-
+  Uniformly processed public metagenomic data, the pipelines that produce it, and tools for
+  microbial signatures. This is joint work with the Waldron lab at CUNY.
+description: >-
+  curatedMetagenomicData is the Waldron lab's resource; my part is the processing pipeline, its
+  telemetry, and data access. The BugSigDB and taxon-set entries apply the same approach to
+  published microbial signatures.
+grants: ['R01 CA230551']
+order: 30

@@ -1,0 +1,10 @@
+name: 'cfde-atlas-etl'
+description: 'The data layer for CFDE Atlas: Prefect pipelines that load CFDE evaluation data.'
+url: https://github.com/seandavi/cfde-atlas-etl
+linkLabel: GitHub
+home: GitHub
+role: created
+program: cfde
+kind: infrastructure
+order: 20
+repos: [seandavi/cfde-atlas-etl, seandavi/icc-eval-etl]

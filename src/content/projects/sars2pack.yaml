@@ -1,0 +1,10 @@
+name: 'sars2pack'
+description: 'An R package of ready-to-use COVID-19 pandemic data resources.'
+url: https://seandavi.github.io/sars2pack/
+linkLabel: Docs
+home: GitHub
+role: created
+program: open-data
+kind: package
+order: 70
+repos: [seandavi/sars2pack]

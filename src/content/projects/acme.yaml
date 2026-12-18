@@ -10,5 +10,7 @@ role: created
 paper:
   title: Statistics for ChIP-chip and DNase hypersensitivity experiments on NimbleGen arrays
   url: https://doi.org/10.1016/S0076-6879(06)11014-9
-group: bioc
-order: 16
+program: bioconductor
+kind: package
+order: 80
+repos: [seandavi/ACME]

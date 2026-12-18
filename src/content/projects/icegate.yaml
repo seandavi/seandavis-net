@@ -1,0 +1,10 @@
+name: 'icegate'
+description: 'A stateless edge gateway for Apache Iceberg REST catalogs.'
+url: https://github.com/seandavi/icegate
+linkLabel: GitHub
+home: GitHub
+role: created
+program: open-data
+kind: infrastructure
+order: 40
+repos: [seandavi/icegate]

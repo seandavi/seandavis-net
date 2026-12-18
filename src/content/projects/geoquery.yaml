@@ -1,7 +1,5 @@
 name: GEOquery
-description: >-
-  The bridge between the NCBI Gene Expression Omnibus and Bioconductor — a foundational R package
-  I've maintained for years, used across the genomics community.
+description: 'The bridge between the NCBI Gene Expression Omnibus and Bioconductor: it downloads GEO records and parses them into R data structures.'
 url: https://seandavi.github.io/GEOquery/
 linkLabel: Docs
 home: Bioconductor
@@ -13,6 +11,8 @@ role: created
 paper:
   title: 'GEOquery: a bridge between the Gene Expression Omnibus (GEO) and BioConductor'
   url: https://doi.org/10.1093/bioinformatics/btm254
-group: flagship
-homepage: 10
+program: bioconductor
+kind: package
+featured: true
 order: 10
+repos: [seandavi/GEOquery]

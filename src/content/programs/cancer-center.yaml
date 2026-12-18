@@ -1,0 +1,11 @@
+name: Cancer center data science
+summary: >-
+  Informatics for the University of Colorado Cancer Center: research-intelligence tools, cancer
+  statistics for the catchment area, and small apps for investigators.
+description: >-
+  I am Associate Director for Informatics and Data Science at the cancer center. Listed here is
+  the part of that work that is open: tools that started with a local need and are general
+  enough to share.
+role: Associate Director for Informatics and Data Science
+grants: ['P30 CA046934']
+order: 70

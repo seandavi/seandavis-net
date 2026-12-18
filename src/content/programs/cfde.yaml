@@ -1,0 +1,10 @@
+name: Common Fund Data Ecosystem
+summary: >-
+  Evaluation of the NIH Common Fund Data Ecosystem: what its programs produce and how it gets
+  used, measured from grants, publications, code, and usage data.
+description: >-
+  CFDE Atlas puts the evaluation data behind a conversational interface, so a question about a
+  program, a grant, or a repository can be asked directly. The other entries are its data layer
+  and related measurement work.
+grants: ['U54 OD036472']
+order: 40

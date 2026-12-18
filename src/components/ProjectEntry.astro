@@ -1,0 +1,52 @@
+---
+// A featured project on /projects: name and facts on the left, description on the right.
+import { metaLine, sourceUrl, KIND_LABELS, LIFECYCLE_LABELS, ROLE_LABELS, type Project } from '../lib/projects';
+
+interface Props {
+  project: Project['data'];
+}
+const { project: p } = Astro.props;
+const source = sourceUrl(p);
+const bits = [KIND_LABELS[p.kind].one, ...(p.role ? [ROLE_LABELS[p.role]] : []), ...metaLine(p)];
+---
+
+<article class="entry" data-kind={p.kind}>
+  <div>
+    <h3 class="name">{p.name}</h3>
+    <div class="meta">
+      {bits.map((bit, i) => (
+        <>
+          {i > 0 && ' \u00b7 '}
+          <span class={bit === p.home ? 'home' : undefined}>{bit}</span>
+        </>
+      ))}
+    </div>
+    {p.lifecycle !== 'active' && (
+      <div class="meta lifecycle">
+        <span class="badge">{LIFECYCLE_LABELS[p.lifecycle]}</span>
+        {p.successor && (
+          <>
+            {' '}
+            <a href={p.successor.url}>{p.successor.name}</a>
+          </>
+        )}
+      </div>
+    )}
+  </div>
+  <p class="desc">
+    {p.description}{' '}
+    <a class="go" href={p.url}>{p.linkLabel}</a>
+    {source && (
+      <>
+        {' '}
+        <a class="go" href={source}>Source</a>
+      </>
+    )}
+    {p.paper && (
+      <>
+        {' '}
+        <a class="go" href={p.paper.url} title={p.paper.title}>Paper</a>
+      </>
+    )}
+  </p>
+</article>

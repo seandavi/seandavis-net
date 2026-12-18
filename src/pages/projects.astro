@@ -1,122 +1,186 @@
 ---
 import Base from '../layouts/Base.astro';
 import Masthead from '../components/Masthead.astro';
-import {
-  liveProjects,
-  inGroup,
-  metaLine,
-  GROUP_LABELS,
-  LIFECYCLE_LABELS,
-  ROLE_LABELS,
-  type Group,
-  type Project,
-} from '../lib/projects';
+import ProjectEntry from '../components/ProjectEntry.astro';
+import ProjectRow from '../components/ProjectRow.astro';
+import { liveProjects, programBlocks, KIND_LABELS, type Kind } from '../lib/projects';
 
 const projects = await liveProjects();
+const programs = await programBlocks(projects);
+const programCount = programs.filter((b) => !b.program.shelf).length;
+const retired = projects.filter((p) => p.data.lifecycle === 'retired');
 
-// Order the directory runs in. Flagship first, then the hosted apps (most of
-// which live on cancerdatasci.org), then the two software groups, then
-// anything retired, whatever group it came from.
-const sections: { group: Group; note: string }[] = [
-  { group: 'flagship', note: 'The resources the rest of the work hangs off.' },
-  { group: 'apps', note: 'Hosted tools you can open and use right now.' },
-  { group: 'ai', note: 'Agentic tooling for research writing, coding, and ontologies.' },
-  { group: 'bioc', note: 'Packages, pipelines, and curated data resources.' },
-];
-const blocks: { label: string; note: string; entries: Project[] }[] = [
-  ...sections.map(({ group, note }) => ({
-    label: GROUP_LABELS[group],
-    note,
-    entries: inGroup(projects, group),
-  })),
-  {
-    label: 'Retired',
-    note: 'No longer developed. Kept here for the record.',
-    entries: projects.filter((p) => p.data.lifecycle === 'retired'),
-  },
-];
-
-const hosted = projects.filter((p) => p.data.home === 'cancerdatasci.org').length;
+// Only the kinds that occur get a filter button, in KIND_LABELS order.
+const kinds = (Object.keys(KIND_LABELS) as Kind[])
+  .map((kind) => ({ kind, n: projects.filter((p) => p.data.kind === kind).length }))
+  .filter((k) => k.n > 0);
 ---
 
 <Base
   title="Projects — Sean Davis"
-  description="A directory of open software, data infrastructure, and hosted tools built by Sean Davis."
+  description="A directory of Sean Davis's open software, data resources, hosted tools, courses, and writing, organized by program."
 >
   <div class="page">
     <Masthead only={['projects', 'writing', 'talks', 'notes', 'about']} />
 
-    <section>
+    <section class="dir-head">
       <div class="sec-head">
-        <h2>Projects</h2>
+        <h1>Projects</h1>
         <div class="note">
-          {projects.length} open projects — software, data infrastructure, and hosted tools.{' '}
-          {hosted} of them run on cancerdatasci.org, the operational home
-          for the data-infrastructure work.
+          {projects.length} projects in {programCount} programs: software, data resources,
+          hosted tools, courses, and writing. Everything listed is public.
         </div>
       </div>
+      <nav class="jump" aria-label="Programs">
+        {programs.map(({ slug, program, projects: all }) => (
+          <a href={`#${slug}`}>{program.name} <span class="n" data-total={all.length}>{all.length}</span></a>
+        ))}
+      </nav>
+      {/* Hidden until the script below runs: without JavaScript every entry shows. */}
+      <fieldset class="filter" hidden>
+        <legend>Show</legend>
+        <label><input type="radio" name="kind" value="" checked /><span class="t">Everything</span></label>
+        {kinds.map(({ kind, n }) => (
+          <label>
+            <input type="radio" name="kind" value={kind} />
+            <span class="t">{KIND_LABELS[kind].many}</span> <span class="n">{n}</span>
+          </label>
+        ))}
+      </fieldset>
+      <p class="filter-status" role="status" aria-live="polite"></p>
     </section>
 
-    {blocks.map(({ label, note, entries }) => {
-      if (entries.length === 0) return null;
-      return (
-        <section>
-          <div class="sec-head">
-            <h2>{label}</h2>
-            <div class="note">{note}</div>
-          </div>
+    {programs.map(({ slug, program, support, featured, rest, restByKind, related }) => (
+      <section id={slug} class="program">
+        <div class="sec-head">
+          <h2>{program.name}</h2>
+          {(program.role || support.length > 0) && (
+            <div class="note">
+              {program.role}
+              {support.map((g, i) => (
+                <>
+                  {(i > 0 || program.role) && ' \u00b7 '}
+                  {g.role}, {g.url ? <a href={g.url}>{g.number}</a> : g.number}
+                </>
+              ))}
+            </div>
+          )}
+        </div>
+        <div class="about-program">
+          <p>{program.summary}</p>
+          {program.description && <p class="more">{program.description}</p>}
+        </div>
+        {featured.length > 0 && (
           <div class="catalog">
-            {entries.map(({ data: p }) => (
-              <article class="entry">
-                <div>
-                  <h3 class="name">{p.name}</h3>
-                  <div class="meta">
-                    {[...(p.role ? [ROLE_LABELS[p.role]] : []), ...metaLine(p)].map((bit, i) => (
-                      <>
-                        {i > 0 && ' · '}
-                        <span class={bit === p.home ? 'home' : undefined}>{bit}</span>
-                      </>
-                    ))}
-                  </div>
-                  {p.lifecycle !== 'active' && (
-                    <div class="meta lifecycle">
-                      <span class="badge">{LIFECYCLE_LABELS[p.lifecycle]}</span>
-                      {p.successor && (
-                        <>
-                          {' '}
-                          <a href={p.successor.url}>{p.successor.name}</a>
-                        </>
-                      )}
-                    </div>
-                  )}
-                </div>
-                <p class="desc">
-                  {p.description}{' '}
-                  <a class="go" href={p.url}>{p.linkLabel}</a>
-                  {p.paper && (
-                    <>
-                      {' '}
-                      <a class="go" href={p.paper.url} title={p.paper.title}>Paper</a>
-                    </>
-                  )}
-                </p>
-              </article>
-            ))}
+            {featured.map((p) => <ProjectEntry project={p.data} />)}
           </div>
-        </section>
-      );
-    })}
+        )}
+        {restByKind.length > 0
+          ? restByKind.map(({ kind, projects: group }) => (
+              <div class="kind-group">
+                <h3 class="subhead">{KIND_LABELS[kind].many}</h3>
+                <ul class="rows">
+                  {group.map((p) => <ProjectRow project={p.data} />)}
+                </ul>
+              </div>
+            ))
+          : rest.length > 0 && (
+              <ul class="rows">
+                {rest.map((p) => <ProjectRow project={p.data} />)}
+              </ul>
+            )}
+        {related.length > 0 && (
+          <div class="kind-group related">
+            <h3 class="subhead">Also relevant, from other programs</h3>
+            <ul class="rows">
+              {related.map((p) => (
+                <ProjectRow
+                  project={p.data}
+                  from={programs.find((b) => b.slug === p.data.program)!.program.name}
+                />
+              ))}
+            </ul>
+          </div>
+        )}
+      </section>
+    ))}
+
+    {retired.length > 0 && (
+      <section id="retired" class="program">
+        <div class="sec-head">
+          <h2>Retired</h2>
+          <div class="note">No longer developed. Kept here for the record.</div>
+        </div>
+        <ul class="rows">
+          {retired.map((p) => <ProjectRow project={p.data} />)}
+        </ul>
+      </section>
+    )}
 
     <section style="border-bottom: none;">
       <div class="band">
         <p>
-          The full source for most of this lives on GitHub — including work not listed here.
+          Source for most of this is on GitHub, along with work not listed here.
         </p>
         <a href="https://github.com/seandavi">github.com/seandavi</a>
       </div>
       <p class="back"><a href="/">← Back to home</a></p>
     </section>
   </div>
+
+  <script>
+    // Kind filter. Entries carry data-kind. A program (or a kind subgroup) whose
+    // entries are all filtered out is hidden, along with its jump link; the jump
+    // counts follow the filter, and the choice is kept in ?kind= so it can be shared.
+    const filter = document.querySelector<HTMLElement>('.filter');
+    if (filter) {
+      filter.hidden = false;
+      const radios = [...filter.querySelectorAll<HTMLInputElement>('input[name="kind"]')];
+      const status = document.querySelector<HTMLElement>('.filter-status');
+
+      const apply = (kind: string) => {
+        let total = 0;
+        const chosen = radios.find((r) => r.value === kind);
+        const label = chosen?.parentElement?.querySelector('.t')?.textContent ?? '';
+        for (const section of document.querySelectorAll<HTMLElement>('section.program')) {
+          let shown = 0;
+          for (const el of section.querySelectorAll<HTMLElement>('[data-kind]')) {
+            el.hidden = kind !== '' && el.dataset.kind !== kind;
+            // Cross-listed rows are shown but belong to another program's count.
+            if (!el.hidden && !el.closest('.related')) shown += 1;
+          }
+          for (const group of section.querySelectorAll<HTMLElement>('.kind-group')) {
+            group.hidden = !group.querySelector('[data-kind]:not([hidden])');
+          }
+          section.hidden = !section.querySelector('[data-kind]:not([hidden])');
+          const more = section.querySelector<HTMLElement>('.about-program .more');
+          if (more) more.hidden = kind !== '';
+          const link = document.querySelector<HTMLElement>(`.jump a[href="#${section.id}"]`);
+          if (link) {
+            link.hidden = section.hidden;
+            const n = link.querySelector<HTMLElement>('.n');
+            if (n) n.textContent = String(kind === '' ? n.dataset.total : shown);
+          }
+          if (section.id !== 'retired') total += shown;
+        }
+        if (status) {
+          status.textContent = kind === '' ? '' : `${total} shown: ${label.toLowerCase()}.`;
+        }
+        const url = new URL(location.href);
+        if (kind === '') url.searchParams.delete('kind');
+        else url.searchParams.set('kind', kind);
+        history.replaceState(null, '', url);
+      };
+
+      for (const r of radios) r.addEventListener('change', () => apply(r.value));
+      const initial = new URL(location.href).searchParams.get('kind') ?? '';
+      const match = initial === '' ? undefined : radios.find((r) => r.value === initial);
+      if (match) {
+        match.checked = true;
+        apply(initial);
+      }
+    }
+  </script>
 </Base>
 
 <style>

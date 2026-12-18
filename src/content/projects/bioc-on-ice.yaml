@@ -1,0 +1,11 @@
+name: 'biocOnIce'
+description: 'Bioconductor annotation and data resources as Apache Iceberg tables, with an R client that queries versioned Parquet releases through DuckDB.'
+url: https://github.com/seandavi/bioc-on-ice
+linkLabel: GitHub
+home: GitHub
+role: created
+program: bioconductor
+kind: data
+order: 120
+repos: [seandavi/bioc-on-ice, seandavi/bioconice]
+also: [open-data]

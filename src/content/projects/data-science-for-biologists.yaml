@@ -1,0 +1,11 @@
+name: 'Data Science for Biologists'
+description: 'An open textbook: a hands-on introduction to data science with R and Bioconductor.'
+url: https://seandavi.github.io/RBiocBook/
+linkLabel: Read
+home: GitHub
+role: created
+program: teaching
+kind: writing
+featured: true
+order: 20
+repos: [seandavi/RBiocBook]

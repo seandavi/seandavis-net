@@ -1,0 +1,11 @@
+name: Bioconductor
+summary: >-
+  Open-source software for genomic data analysis. I maintain packages that connect R to the
+  public data archives, and in 2026 led the move of bioconductor.org to new web infrastructure.
+description: >-
+  I have held leadership roles in Bioconductor since 2008. The packages here are the long-running
+  part: GEOquery was published in 2007 and is still in wide use. The infrastructure
+  entries are newer and cover the website, the build system, the review queue, and the data the
+  project keeps about itself.
+grants: ['U24 CA289073']
+order: 10

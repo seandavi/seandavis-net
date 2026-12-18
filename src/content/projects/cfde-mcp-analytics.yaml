@@ -1,0 +1,11 @@
+name: 'cfde-mcp-analytics'
+description: 'Usage metrics for CFDE MCP servers: research and a gateway proof of concept.'
+url: https://github.com/seandavi/cfde-mcp-analytics
+linkLabel: GitHub
+home: GitHub
+role: created
+program: cfde
+kind: tool
+order: 30
+repos: [seandavi/cfde-mcp-analytics]
+lifecycle: experimental

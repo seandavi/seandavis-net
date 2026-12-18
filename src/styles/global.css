@@ -88,7 +88,7 @@ a:hover { color: var(--accent-deep); }
 /* Sections */
 section { padding: clamp(2.5rem, 5.5vw, 3.75rem) 0; border-bottom: 1px solid var(--rule); }
 .sec-head { margin-bottom: 1.75rem; }
-.sec-head h2 { font-size: 1.4rem; font-weight: 600; margin: 0; }
+.sec-head h1, .sec-head h2 { font-size: 1.4rem; font-weight: 600; margin: 0; }
 .sec-head .note { font-family: var(--sans); font-size: 0.84rem; color: var(--faint); margin-top: 0.25rem; }
 
 /* Flagship list */
@@ -101,6 +101,58 @@ section { padding: clamp(2.5rem, 5.5vw, 3.75rem) 0; border-bottom: 1px solid var
 .entry .desc { margin: 0; color: var(--muted); }
 .entry .desc .go { color: var(--accent); text-decoration: none; white-space: nowrap; }
 .entry .desc .go::after { content: " \2192"; color: var(--faint); }
+
+/* Program rows (homepage): the program name links to its section of /projects. */
+.entry.program .name a { color: var(--ink); text-decoration: none; }
+.entry.program .name a:hover { color: var(--accent); }
+.entry.program .desc { color: var(--ink); }
+.picks { margin: 0.75rem 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 1.4rem; }
+.picks a { font-weight: 600; text-decoration: none; }
+.picks a::after { content: " \2192"; color: var(--faint); font-weight: 400; }
+.picks a:hover { text-decoration: underline; }
+.picks .all { font-family: var(--sans); font-size: 0.84rem; font-weight: 400; color: var(--muted); }
+
+/* Project directory (/projects) */
+.dir-head { padding-bottom: 1.75rem; }
+.jump, .filter { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.6rem; font-family: var(--sans); font-size: 0.84rem; }
+.filter { margin: 1.1rem 0 0; padding: 1.1rem 0 0; border: none; border-top: 1px solid var(--rule); min-width: 0; }
+.filter legend { float: left; padding: 0; margin-right: 0.3rem; color: var(--muted); }
+.filter[hidden], .jump a[hidden] { display: none; }
+.jump a, .filter label { color: var(--ink); text-decoration: none; border: 1px solid var(--rule-strong); border-radius: 999px; padding: 0.2rem 0.75rem; cursor: pointer; }
+.jump a:hover, .filter label:hover { border-color: var(--accent); color: var(--accent); }
+/* The radio is the control; it stays in the tab order and the label is its chip. */
+.filter input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.filter label:has(input:checked) { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.filter label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.jump .n, .filter .n { color: var(--faint); font-size: 0.78rem; margin-left: 0.15rem; }
+.filter label:has(input:checked) .n { color: var(--rule-strong); }
+section.program { scroll-margin-top: 1rem; }
+.sec-head .note a { color: inherit; }
+.about-program { max-width: var(--readw); margin: -0.5rem 0 1.75rem; }
+.about-program p { margin: 0 0 0.7rem; }
+.about-program p + p { color: var(--muted); }
+.about-program .more[hidden] { display: none; }
+.filter-status { font-family: var(--sans); font-size: 0.84rem; color: var(--muted); margin: 0.9rem 0 0; }
+.filter-status:empty { display: none; }
+.kind-group { margin-top: 1.75rem; }
+.kind-group[hidden] { display: none; }
+.kind-group:first-of-type { margin-top: 0.5rem; }
+.catalog + .kind-group { margin-top: 1.25rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
+.subhead { font-family: var(--sans); font-size: 0.8rem; font-weight: 600; color: var(--muted); margin: 0 0 0.35rem; }
+.rows + .related { margin-top: 1.75rem; }
+.catalog + .rows { border-top: 1px solid var(--rule); }
+.rows { list-style: none; margin: 0; padding: 0; }
+.row { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.35fr); gap: 0.15rem 2.75rem; padding: 0.7rem 0; border-top: 1px solid var(--rule); align-items: baseline; }
+.row[hidden], .entry[hidden] { display: none; }
+.rows .row:first-child { border-top: none; }
+.row-name { font-weight: 600; overflow-wrap: anywhere; }
+.row-name a { text-decoration: none; }
+.row-name a:hover { text-decoration: underline; }
+.row-name .badge { font-family: var(--sans); font-size: 0.74rem; font-weight: 400; color: var(--muted); border: 1px solid var(--rule); border-radius: 3px; padding: 0 0.35em; margin-left: 0.4rem; }
+.row-body p { margin: 0; font-size: 0.95rem; color: var(--muted); }
+.row-body .meta { font-family: var(--sans); font-size: 0.78rem; color: var(--faint); margin-top: 0.15rem; }
+.row-body .go { text-decoration: none; white-space: nowrap; }
+.row-body .go::after { content: " \2192"; color: var(--faint); }
 
 /* Software groups */
 .group + .group { margin-top: 2rem; }
@@ -230,7 +282,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .back { font-family: var(--sans); font-size: 0.85rem; }
 
 @media (max-width: 40rem) {
-  .entry { grid-template-columns: 1fr; gap: 0.3rem; }
+  .entry, .row { grid-template-columns: 1fr; gap: 0.3rem; }
   .wrow { grid-template-columns: 1fr; gap: 0.1rem; }
   .masthead nav { gap: 1.1rem; }
 }

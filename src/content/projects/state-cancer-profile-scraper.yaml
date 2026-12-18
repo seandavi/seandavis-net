@@ -3,9 +3,6 @@ description: Bulk access to NCI State Cancer Profiles data.
 url: https://github.com/seandavi/state-cancer-profile-scraper
 linkLabel: GitHub
 home: GitHub
-stars: 5
-group: bioc
-order: 40
 role: created
 # Citation from the repository README.
 paper:
@@ -13,3 +10,9 @@ paper:
     A versioned, analysis-ready archive of United States State Cancer Profiles county- and
     state-level estimates
   url: https://doi.org/10.64898/2026.08.24.26361254
+program: cancer-center
+kind: data
+featured: true
+order: 20
+repos: [seandavi/state-cancer-profile-scraper]
+also: [open-data]

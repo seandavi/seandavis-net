@@ -1,10 +1,10 @@
 name: quartobot
-description: 'Manuscript-as-software: the manubot pattern, ergonomically, on Quarto.'
+description: 'Citation handling and versioned builds for Quarto manuscripts, after the Manubot pattern. In the design phase.'
 url: https://seandavi.github.io/quartobot/
 linkLabel: Docs
 home: GitHub
-stars: 5
-group: ai
-order: 10
 role: created
-homepage: 120
+program: agents
+kind: tool
+order: 50
+repos: [seandavi/quartobot]

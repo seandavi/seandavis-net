@@ -1,0 +1,10 @@
+name: 'Bioconductor review queue'
+description: 'Where each Bioconductor package submission stands: whose move it is, how long it has waited, and the current checks.'
+url: https://reviewer.bioconductor.org
+linkLabel: Open
+home: bioconductor.org
+role: created
+program: bioconductor
+kind: app
+order: 110
+repos: [seandavi/bioc-contrib-intelligence]

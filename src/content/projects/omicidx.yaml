@@ -6,7 +6,9 @@ url: https://docs.omicidx.cancerdatasci.org
 linkLabel: Docs
 home: cancerdatasci.org
 meta: open Parquet & API
-group: flagship
-homepage: 30
-order: 30
 role: created
+program: open-data
+kind: data
+featured: true
+order: 10
+repos: [seandavi/omicidx]

@@ -11,5 +11,7 @@ role: maintains
 paper:
   title: 'GenomicDataCommons: a Bioconductor Interface to the NCI Genomic Data Commons'
   url: https://doi.org/10.1101/117200
-group: bioc
-order: 11
+program: bioconductor
+kind: package
+featured: true
+order: 30

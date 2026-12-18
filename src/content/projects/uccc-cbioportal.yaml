@@ -1,0 +1,10 @@
+name: 'uccc-cbioportal'
+description: 'cBioPortal for the cancer center: public cbioportal.org studies plus curated local cohorts.'
+url: https://github.com/seandavi/uccc-cbioportal
+linkLabel: GitHub
+home: GitHub
+role: created
+program: cancer-center
+kind: infrastructure
+order: 55
+repos: [seandavi/uccc-cbioportal]

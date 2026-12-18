@@ -1,0 +1,212 @@
+{
+  "fetched": "2026-12-18",
+  "repos": {
+    "seandavi/2026-penn-epigen-agentic-workshop": {
+      "stars": 1
+    },
+    "seandavi/ACME": {
+      "stars": 0
+    },
+    "seandavi/agentic-coding-intro": {
+      "stars": 50
+    },
+    "seandavi/agentic-writing-patterns": {
+      "stars": 2
+    },
+    "seandavi/amc-ai-governance": {
+      "stars": 7
+    },
+    "seandavi/awesome-cancer-variant-resources": {
+      "stars": 345
+    },
+    "seandavi/awesome-single-cell": {
+      "stars": 3904
+    },
+    "seandavi/bioc-build": {
+      "stars": 0
+    },
+    "seandavi/bioc-contrib-intelligence": {
+      "stars": 1
+    },
+    "seandavi/bioc-harnesses": {
+      "stars": 2
+    },
+    "seandavi/bioc-infrastructure": {
+      "stars": 0
+    },
+    "seandavi/bioc-intelligence": {
+      "stars": 0
+    },
+    "seandavi/bioc-mcp": {
+      "stars": 0
+    },
+    "seandavi/bioc-on-ice": {
+      "stars": 20
+    },
+    "seandavi/bioc-r-universe-build-db": {
+      "stars": 0
+    },
+    "seandavi/bioc-support-archive": {
+      "stars": 0
+    },
+    "seandavi/bioc-tess-elixir-integration": {
+      "stars": 1
+    },
+    "seandavi/bioc-website": {
+      "stars": 0
+    },
+    "seandavi/BiocBuildDB": {
+      "stars": 2
+    },
+    "seandavi/bioconductor-spec-experiment": {
+      "stars": 1
+    },
+    "seandavi/bioconice": {
+      "stars": 1
+    },
+    "seandavi/BiocPkgTools": {
+      "stars": 23
+    },
+    "seandavi/biomedical-agent-kg": {
+      "stars": 10
+    },
+    "seandavi/bugsigdb-app": {
+      "stars": 2
+    },
+    "seandavi/cancer-basemap": {
+      "stars": 1
+    },
+    "seandavi/catchment-profiles": {
+      "stars": 0
+    },
+    "seandavi/cdsci-lake": {
+      "stars": 2
+    },
+    "seandavi/cfde-atlas": {
+      "stars": 0
+    },
+    "seandavi/cfde-atlas-etl": {
+      "stars": 0
+    },
+    "seandavi/cfde-mcp-analytics": {
+      "stars": 0
+    },
+    "seandavi/ci4cc-informatics-resources": {
+      "stars": 23
+    },
+    "seandavi/cmgdr": {
+      "stars": 1
+    },
+    "seandavi/co-cancer-atlas": {
+      "stars": 0
+    },
+    "seandavi/commonplace": {
+      "stars": 11
+    },
+    "seandavi/cu-research-intelligence": {
+      "stars": 0
+    },
+    "seandavi/curatedMetagenomicsNextflow": {
+      "stars": 11
+    },
+    "seandavi/factory-control-ref": {
+      "stars": 2
+    },
+    "seandavi/fda-approval-app": {
+      "stars": 2
+    },
+    "seandavi/foundation-medicine-xml-parser": {
+      "stars": 1
+    },
+    "seandavi/GEOquery": {
+      "stars": 121
+    },
+    "seandavi/HTAN": {
+      "stars": 1
+    },
+    "seandavi/icc-eval-etl": {
+      "stars": 0
+    },
+    "seandavi/icegate": {
+      "stars": 0
+    },
+    "seandavi/lifeos-template": {
+      "stars": 47
+    },
+    "seandavi/metacurator": {
+      "stars": 3
+    },
+    "seandavi/methylumi": {
+      "stars": 9
+    },
+    "seandavi/nextflow_telemetry": {
+      "stars": 6
+    },
+    "seandavi/ols-mcp-server": {
+      "stars": 26
+    },
+    "seandavi/omicidx": {
+      "stars": 16
+    },
+    "seandavi/omicidxr": {
+      "stars": 2
+    },
+    "seandavi/Orchestra": {
+      "stars": 19
+    },
+    "seandavi/peakpeek": {
+      "stars": 0
+    },
+    "seandavi/peakwhere": {
+      "stars": 0
+    },
+    "seandavi/pi-crucible": {
+      "stars": 4
+    },
+    "seandavi/pi-freehand": {
+      "stars": 69
+    },
+    "seandavi/plainfeedback": {
+      "stars": 0
+    },
+    "seandavi/pubmed-grader": {
+      "stars": 2
+    },
+    "seandavi/quarto-livefigures": {
+      "stars": 4
+    },
+    "seandavi/quarto-revealjs-live-questions": {
+      "stars": 43
+    },
+    "seandavi/quartobot": {
+      "stars": 5
+    },
+    "seandavi/RBiocBook": {
+      "stars": 12
+    },
+    "seandavi/romicidx": {
+      "stars": 0
+    },
+    "seandavi/sars2pack": {
+      "stars": 61
+    },
+    "seandavi/scip-r": {
+      "stars": 15
+    },
+    "seandavi/scriptorium": {
+      "stars": 7
+    },
+    "seandavi/state-cancer-profile-scraper": {
+      "stars": 7
+    },
+    "seandavi/taxsea-online": {
+      "stars": 0
+    },
+    "seandavi/uccc-cbioportal": {
+      "stars": 0
+    },
+    "seandavi/vault-mcp": {
+      "stars": 3
+    }
+  }
+}

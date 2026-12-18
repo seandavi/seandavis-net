@@ -1,0 +1,10 @@
+name: 'ci4cc-informatics-resources'
+description: 'A community-maintained list of cancer informatics resources, kept for the CI4CC organization.'
+url: https://github.com/seandavi/ci4cc-informatics-resources
+linkLabel: GitHub
+home: GitHub
+role: created
+program: lists
+kind: list
+order: 30
+repos: [seandavi/ci4cc-informatics-resources]

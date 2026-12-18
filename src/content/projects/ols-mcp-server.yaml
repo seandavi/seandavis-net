@@ -3,8 +3,8 @@ description: An MCP server for the EBI Ontology Lookup Service.
 url: https://github.com/seandavi/ols-mcp-server
 linkLabel: GitHub
 home: GitHub
-stars: 26
-group: ai
-order: 30
 role: created
-homepage: 130
+program: agents
+kind: tool
+order: 40
+repos: [seandavi/ols-mcp-server]

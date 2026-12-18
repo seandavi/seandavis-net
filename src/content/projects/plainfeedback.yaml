@@ -1,0 +1,10 @@
+name: 'plainfeedback'
+description: 'Self-hostable event feedback surveys written in markdown and shared by link or QR code.'
+url: https://github.com/seandavi/plainfeedback
+linkLabel: GitHub
+home: GitHub
+role: created
+program: teaching
+kind: tool
+order: 70
+repos: [seandavi/plainfeedback]

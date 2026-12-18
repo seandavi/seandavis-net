@@ -1,0 +1,11 @@
+name: 'quarto-revealjs-live-questions'
+description: 'Live audience polls, quizzes, word clouds, and rating scales for Quarto revealjs slides.'
+url: https://github.com/seandavi/quarto-revealjs-live-questions
+linkLabel: GitHub
+home: GitHub
+role: created
+program: teaching
+kind: tool
+featured: true
+order: 25
+repos: [seandavi/quarto-revealjs-live-questions]
