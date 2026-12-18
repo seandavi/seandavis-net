@@ -19,25 +19,37 @@ const root = new URL('..', import.meta.url).pathname;
 const projectsDir = join(root, 'src/content/projects');
 const outFile = join(root, 'src/data/github-stats.json');
 
+// Project files keep `repos` as a one-line flow list (`repos: [owner/name, …]`).
+// Anything else under a `repos:` key is rejected here, loudly, so a repo can't
+// silently drop out of the stats.
 async function repoNames() {
   const names = new Set();
   for (const file of await readdir(projectsDir)) {
     if (!file.endsWith('.yaml')) continue;
     const text = await readFile(join(projectsDir, file), 'utf8');
-    const m = text.match(/^repos:\s*\[(.*)\]\s*$/m);
-    if (!m) continue;
-    for (const name of m[1].split(',')) names.add(name.trim());
+    const line = text.split('\n').find((l) => /^repos\s*:/.test(l));
+    if (line === undefined) continue;
+    const m = line.match(/^repos\s*:\s*\[(.*)\]\s*(#.*)?$/);
+    if (!m) throw new Error(`${file}: write repos as a one-line list, repos: [owner/name, …]`);
+    for (const raw of m[1].split(',')) {
+      const name = raw.trim().replace(/^(['"])(.*)\1$/, '$2');
+      if (name === '') continue;
+      if (!/^[\w.-]+\/[\w.-]+$/.test(name)) throw new Error(`${file}: bad repo "${name}"`);
+      names.add(name);
+    }
   }
   return [...names].sort((a, b) => a.localeCompare(b));
 }
 
 const repos = {};
 for (const repo of await repoNames()) {
-  const { stdout } = await run('gh', ['api', `repos/${repo}`, '-q', '[.full_name, .stargazers_count, .archived] | @json']);
-  const [fullName, stars, archived] = JSON.parse(stdout);
+  const { stdout } = await run('gh', ['api', `repos/${repo}`, '-q', '[.full_name, .stargazers_count, .archived, .private] | @json']);
+  const [fullName, stars, archived, isPrivate] = JSON.parse(stdout);
   if (fullName.toLowerCase() !== repo.toLowerCase()) {
     throw new Error(`${repo} now resolves to ${fullName}; update the project YAML`);
   }
+  // `gh` is authenticated, so it can see private repos. The directory is public.
+  if (isPrivate) throw new Error(`${repo} is private; a listed project can't point at it`);
   repos[repo] = { stars, ...(archived ? { archived: true } : {}) };
   console.log(`${repo}: ${stars} stars${archived ? ' (archived)' : ''}`);
 }

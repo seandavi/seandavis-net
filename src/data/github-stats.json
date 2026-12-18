@@ -127,9 +127,6 @@
     "seandavi/icc-eval-etl": {
       "stars": 0
     },
-    "seandavi/iceberg-registry": {
-      "stars": 0
-    },
     "seandavi/icegate": {
       "stars": 0
     },
@@ -201,9 +198,6 @@
     },
     "seandavi/state-cancer-profile-scraper": {
       "stars": 7
-    },
-    "seandavi/taxonset-db": {
-      "stars": 0
     },
     "seandavi/taxsea-online": {
       "stars": 0
