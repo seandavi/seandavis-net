@@ -9,7 +9,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "sync": "astro sync",
-    "update:bioc-stats": "node scripts/update-bioc-stats.mjs"
+    "update:bioc-stats": "node scripts/update-bioc-stats.mjs",
+    "update:github-stats": "node scripts/update-github-stats.mjs"
   },
   "keywords": [],
   "author": "",
