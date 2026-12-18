@@ -1,122 +1,133 @@
 ---
 import Base from '../layouts/Base.astro';
 import Masthead from '../components/Masthead.astro';
-import {
-  liveProjects,
-  inGroup,
-  metaLine,
-  GROUP_LABELS,
-  LIFECYCLE_LABELS,
-  ROLE_LABELS,
-  type Group,
-  type Project,
-} from '../lib/projects';
+import ProjectEntry from '../components/ProjectEntry.astro';
+import ProjectRow from '../components/ProjectRow.astro';
+import { liveProjects, programBlocks, KIND_LABELS, type Kind } from '../lib/projects';
 
 const projects = await liveProjects();
+const programs = await programBlocks(projects);
+const retired = projects.filter((p) => p.data.lifecycle === 'retired');
 
-// Order the directory runs in. Flagship first, then the hosted apps (most of
-// which live on cancerdatasci.org), then the two software groups, then
-// anything retired, whatever group it came from.
-const sections: { group: Group; note: string }[] = [
-  { group: 'flagship', note: 'The resources the rest of the work hangs off.' },
-  { group: 'apps', note: 'Hosted tools you can open and use right now.' },
-  { group: 'ai', note: 'Agentic tooling for research writing, coding, and ontologies.' },
-  { group: 'bioc', note: 'Packages, pipelines, and curated data resources.' },
-];
-const blocks: { label: string; note: string; entries: Project[] }[] = [
-  ...sections.map(({ group, note }) => ({
-    label: GROUP_LABELS[group],
-    note,
-    entries: inGroup(projects, group),
-  })),
-  {
-    label: 'Retired',
-    note: 'No longer developed. Kept here for the record.',
-    entries: projects.filter((p) => p.data.lifecycle === 'retired'),
-  },
-];
-
-const hosted = projects.filter((p) => p.data.home === 'cancerdatasci.org').length;
+// Only the kinds that occur get a filter button, in KIND_LABELS order.
+const kinds = (Object.keys(KIND_LABELS) as Kind[])
+  .map((kind) => ({ kind, n: projects.filter((p) => p.data.kind === kind).length }))
+  .filter((k) => k.n > 0);
 ---
 
 <Base
   title="Projects — Sean Davis"
-  description="A directory of open software, data infrastructure, and hosted tools built by Sean Davis."
+  description="A directory of Sean Davis's open software, data resources, hosted tools, courses, and writing, organized by program."
 >
   <div class="page">
     <Masthead only={['projects', 'writing', 'talks', 'notes', 'about']} />
 
-    <section>
+    <section class="dir-head">
       <div class="sec-head">
         <h2>Projects</h2>
         <div class="note">
-          {projects.length} open projects — software, data infrastructure, and hosted tools.{' '}
-          {hosted} of them run on cancerdatasci.org, the operational home
-          for the data-infrastructure work.
+          {projects.length} projects in {programs.length} programs: software, data resources,
+          hosted tools, courses, and writing. Everything listed is public.
         </div>
+      </div>
+      <nav class="jump" aria-label="Programs">
+        {programs.map(({ slug, program, projects: all }) => (
+          <a href={`#${slug}`}>{program.name} <span class="n">{all.length}</span></a>
+        ))}
+      </nav>
+      {/* Hidden until the script below runs: without JavaScript every entry shows. */}
+      <div class="filter" role="group" aria-label="Filter by kind" hidden>
+        <button type="button" data-kind="" aria-pressed="true">Everything</button>
+        {kinds.map(({ kind, n }) => (
+          <button type="button" data-kind={kind} aria-pressed="false">
+            {KIND_LABELS[kind].many} <span class="n">{n}</span>
+          </button>
+        ))}
       </div>
     </section>
 
-    {blocks.map(({ label, note, entries }) => {
-      if (entries.length === 0) return null;
-      return (
-        <section>
-          <div class="sec-head">
-            <h2>{label}</h2>
-            <div class="note">{note}</div>
-          </div>
+    {programs.map(({ slug, program, support, featured, rest }) => (
+      <section id={slug} class="program">
+        <div class="sec-head">
+          <h2>{program.name}</h2>
+          {(program.role || support.length > 0) && (
+            <div class="note">
+              {program.role}
+              {support.map((g, i) => (
+                <>
+                  {(i > 0 || program.role) && ' \u00b7 '}
+                  {g.role}, {g.url ? <a href={g.url}>{g.number}</a> : g.number}
+                </>
+              ))}
+            </div>
+          )}
+        </div>
+        <div class="about-program">
+          <p>{program.summary}</p>
+          {program.description && <p>{program.description}</p>}
+        </div>
+        {featured.length > 0 && (
           <div class="catalog">
-            {entries.map(({ data: p }) => (
-              <article class="entry">
-                <div>
-                  <h3 class="name">{p.name}</h3>
-                  <div class="meta">
-                    {[...(p.role ? [ROLE_LABELS[p.role]] : []), ...metaLine(p)].map((bit, i) => (
-                      <>
-                        {i > 0 && ' · '}
-                        <span class={bit === p.home ? 'home' : undefined}>{bit}</span>
-                      </>
-                    ))}
-                  </div>
-                  {p.lifecycle !== 'active' && (
-                    <div class="meta lifecycle">
-                      <span class="badge">{LIFECYCLE_LABELS[p.lifecycle]}</span>
-                      {p.successor && (
-                        <>
-                          {' '}
-                          <a href={p.successor.url}>{p.successor.name}</a>
-                        </>
-                      )}
-                    </div>
-                  )}
-                </div>
-                <p class="desc">
-                  {p.description}{' '}
-                  <a class="go" href={p.url}>{p.linkLabel}</a>
-                  {p.paper && (
-                    <>
-                      {' '}
-                      <a class="go" href={p.paper.url} title={p.paper.title}>Paper</a>
-                    </>
-                  )}
-                </p>
-              </article>
-            ))}
+            {featured.map((p) => <ProjectEntry project={p.data} />)}
           </div>
-        </section>
-      );
-    })}
+        )}
+        {rest.length > 0 && (
+          <ul class="rows">
+            {rest.map((p) => <ProjectRow project={p.data} />)}
+          </ul>
+        )}
+      </section>
+    ))}
+
+    {retired.length > 0 && (
+      <section id="retired" class="program">
+        <div class="sec-head">
+          <h2>Retired</h2>
+          <div class="note">No longer developed. Kept here for the record.</div>
+        </div>
+        <ul class="rows">
+          {retired.map((p) => <ProjectRow project={p.data} />)}
+        </ul>
+      </section>
+    )}
 
     <section style="border-bottom: none;">
       <div class="band">
         <p>
-          The full source for most of this lives on GitHub — including work not listed here.
+          Source for most of this is on GitHub, along with work not listed here.
         </p>
         <a href="https://github.com/seandavi">github.com/seandavi</a>
       </div>
       <p class="back"><a href="/">← Back to home</a></p>
     </section>
   </div>
+
+  <script>
+    // Kind filter. Entries carry data-kind; a program whose entries are all
+    // filtered out is hidden too, along with its jump link.
+    const filter = document.querySelector<HTMLElement>('.filter');
+    if (filter) {
+      filter.hidden = false;
+      const buttons = [...filter.querySelectorAll<HTMLButtonElement>('button')];
+      const apply = (kind: string) => {
+        for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.kind === kind));
+        for (const section of document.querySelectorAll<HTMLElement>('section.program')) {
+          let shown = 0;
+          for (const el of section.querySelectorAll<HTMLElement>('[data-kind]')) {
+            el.hidden = kind !== '' && el.dataset.kind !== kind;
+            if (!el.hidden) shown += 1;
+          }
+          section.hidden = shown === 0;
+          // The program's prose describes the whole program, so it shows only unfiltered.
+          const about = section.querySelector<HTMLElement>('.about-program');
+          if (about) about.hidden = kind !== '';
+          const link = document.querySelector<HTMLElement>(`.jump a[href="#${section.id}"]`);
+          if (link) link.hidden = shown === 0;
+        }
+      };
+      for (const b of buttons) b.addEventListener('click', () => apply(b.dataset.kind ?? ''));
+    }
+  </script>
 </Base>
 
 <style>

@@ -1,0 +1,40 @@
+---
+// A project in the compact list on /projects: one linked name, its facts, one line of description.
+import { metaLine, KIND_LABELS, LIFECYCLE_LABELS, ROLE_LABELS, type Project } from '../lib/projects';
+
+interface Props {
+  project: Project['data'];
+}
+const { project: p } = Astro.props;
+// Most of the directory is Sean's own work, so a row names the role only when it is something else.
+const bits = [
+  KIND_LABELS[p.kind].one,
+  ...(p.role && p.role !== 'created' ? [ROLE_LABELS[p.role]] : []),
+  ...metaLine(p),
+];
+---
+
+<li class="row" data-kind={p.kind}>
+  <div class="row-name">
+    <a href={p.url}>{p.name}</a>
+    {p.lifecycle !== 'active' && <span class="badge">{LIFECYCLE_LABELS[p.lifecycle]}</span>}
+  </div>
+  <div class="row-body">
+    <p>
+      {p.description}
+      {p.paper && (
+        <>
+          {' '}
+          <a class="go" href={p.paper.url} title={p.paper.title}>Paper</a>
+        </>
+      )}
+      {p.successor && (
+        <>
+          {' '}
+          <a class="go" href={p.successor.url}>{p.successor.name}</a>
+        </>
+      )}
+    </p>
+    <div class="meta">{bits.join(' \u00b7 ')}</div>
+  </div>
+</li>
