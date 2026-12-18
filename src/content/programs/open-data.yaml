@@ -5,6 +5,6 @@ summary: >-
   cancerdatasci.org.
 description: >-
   OmicIDX is the center of this: an index of public sequencing metadata from SRA, GEO, and
-  BioProject, refreshed continuously. The rest is the plumbing that makes that kind of resource
-  cheap to run and to read, plus tools for curating metadata from publications.
+  BioProject, refreshed continuously. The rest is the plumbing for running and reading that kind of resource,
+  plus tools for curating metadata from publications.
 order: 20

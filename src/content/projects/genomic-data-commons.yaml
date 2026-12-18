@@ -13,4 +13,5 @@ paper:
   url: https://doi.org/10.1101/117200
 program: bioconductor
 kind: package
+featured: true
 order: 30

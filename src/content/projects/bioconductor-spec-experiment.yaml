@@ -5,6 +5,7 @@ linkLabel: GitHub
 home: GitHub
 role: created
 program: bioconductor
-kind: writing
 order: 150
 repos: [seandavi/bioconductor-spec-experiment]
+kind: tool
+lifecycle: experimental

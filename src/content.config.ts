@@ -57,6 +57,9 @@ const programs = defineCollection({
     // role and RePORTER link come from that file; a number that has dropped out
     // of it (the grant ended) is skipped, not an error.
     grants: z.array(z.string()).default([]),
+    // A shelf is a grouping that isn't a line of work (the reference lists). It
+    // renders like a program but isn't counted as one.
+    shelf: z.boolean().default(false),
     // Lower sorts first, on the homepage and on /projects.
     order: z.number(),
   }),
@@ -94,7 +97,11 @@ const projects = defineCollection({
     // Set only on hard evidence (Bioconductor deprecation/removal, an archived
     // repo, an explicit README statement), never inferred from inactivity.
     // `retired` entries render in their own group at the bottom of /projects.
-    lifecycle: z.enum(['active', 'maintained-elsewhere', 'retired']).default('active'),
+    // `experimental` is for work that calls itself an experiment, a proof of
+    // concept, or a reference implementation; it gets a badge and can't be featured.
+    lifecycle: z
+      .enum(['active', 'experimental', 'maintained-elsewhere', 'retired'])
+      .default('active'),
     // Where the work continues, linked from the lifecycle badge.
     successor: z.object({ name: z.string(), url: z.string().url() }).optional(),
     // The paper to cite, with a DOI link.
@@ -102,7 +109,16 @@ const projects = defineCollection({
     // The one program this belongs to: a file name in src/content/programs.
     // Checked in src/lib/projects.ts, so a typo fails the build.
     program: z.string(),
-    // What sort of thing it is, independent of topic. /projects filters on it.
+    // Other programs to cross-list it under, as a plain row. bioc-mcp is
+    // Bioconductor's, and it is also agent tooling. Use sparingly.
+    also: z.array(z.string()).default([]),
+    // What you get when you follow the link, independent of topic; /projects
+    // filters on it. package: installed from a package repository (Bioconductor,
+    // CRAN, PyPI). data: a dataset or database you query or download. app:
+    // something hosted that you open in a browser. infrastructure: a service or
+    // pipeline that other things run on. tool: software you run or adapt that
+    // is none of the above (CLIs, extensions, agent skills). list: a curated
+    // list. writing: a book or paper. course: a course or workshop materials.
     kind: z.enum(['package', 'data', 'app', 'infrastructure', 'tool', 'list', 'writing', 'course']),
     // Featured entries get the full two-column treatment on /projects and are
     // named under their program on the homepage. Keep it to a few per program.

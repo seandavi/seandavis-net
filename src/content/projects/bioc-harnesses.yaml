@@ -8,3 +8,4 @@ program: bioconductor
 kind: tool
 order: 145
 repos: [seandavi/bioc-harnesses]
+also: [agents]

@@ -8,3 +8,4 @@ program: cancer-center
 kind: data
 order: 25
 repos: [seandavi/cancer-basemap, seandavi/catchment-profiles]
+also: [open-data]

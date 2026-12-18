@@ -1,12 +1,10 @@
 name: awesome-single-cell
-description: >-
-  The field's reference list of software and data resources for single-cell analysis — one of
-  the most-starred curated resources in computational biology.
+description: 'A community-curated list of software packages and data resources for single-cell analysis, including RNA-seq and ATAC-seq.'
 url: https://github.com/seandavi/awesome-single-cell
 linkLabel: GitHub
 home: GitHub
 role: created
-program: community
+program: lists
 kind: list
 featured: true
 order: 10

@@ -6,6 +6,6 @@ home: cancerdatasci.org
 role: created
 program: microbiome
 kind: app
-featured: true
 order: 20
 repos: [seandavi/bugsigdb-app]
+lifecycle: experimental

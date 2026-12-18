@@ -15,3 +15,4 @@ kind: data
 featured: true
 order: 20
 repos: [seandavi/state-cancer-profile-scraper]
+also: [open-data]

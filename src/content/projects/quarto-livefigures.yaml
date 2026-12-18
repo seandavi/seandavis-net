@@ -6,5 +6,6 @@ home: GitHub
 role: created
 program: agents
 kind: tool
-order: 55
 repos: [seandavi/quarto-livefigures]
+featured: true
+order: 30

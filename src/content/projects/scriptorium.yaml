@@ -1,11 +1,10 @@
 name: scriptorium
-description: Coordinated AI capabilities for manuscripts, grants, and review.
+description: 'Claude Code skills and plugins for scholarly writing: manuscripts, grants, and review.'
 url: https://seandavi.github.io/scriptorium/
 linkLabel: Docs
 home: GitHub
 role: created
 program: agents
 kind: tool
-featured: true
-order: 30
 repos: [seandavi/scriptorium]
+order: 55

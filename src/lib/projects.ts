@@ -29,6 +29,7 @@ export const ROLE_LABELS = {
 
 /** Badge text for any lifecycle other than `active`. */
 export const LIFECYCLE_LABELS = {
+  experimental: 'Experimental',
   'maintained-elsewhere': 'Maintained elsewhere',
   retired: 'Retired',
 } as const;
@@ -53,6 +54,21 @@ export interface ProgramBlock {
   projects: Project[];
   featured: Project[];
   rest: Project[];
+  /** `rest` split by kind, in KIND_LABELS order, for programs long enough to need it. */
+  restByKind: { kind: Kind; projects: Project[] }[];
+  /** Projects that belong to another program and are cross-listed here (`also`). */
+  related: Project[];
+}
+
+/** A program with more rows than this gets kind subheadings on /projects. */
+const SUBHEAD_OVER = 10;
+
+/** GitHub URL of the project's canonical repo when the main link goes somewhere else. */
+export function sourceUrl(p: Project['data']): string | undefined {
+  const repo = p.repos[0];
+  if (!repo) return undefined;
+  const url = `https://github.com/${repo}`;
+  return p.url.toLowerCase().startsWith(url.toLowerCase()) ? undefined : url;
 }
 
 /**
@@ -63,8 +79,16 @@ export async function programBlocks(projects: Project[]): Promise<ProgramBlock[]
   const programs = (await getCollection('programs')).sort((a, b) => a.data.order - b.data.order);
   const slugs = new Set(programs.map((p) => p.id));
   for (const p of projects) {
-    if (!slugs.has(p.data.program)) {
-      throw new Error(`Project "${p.id}" names program "${p.data.program}", which has no file in src/content/programs`);
+    for (const slug of [p.data.program, ...p.data.also]) {
+      if (!slugs.has(slug)) {
+        throw new Error(`Project "${p.id}" names program "${slug}", which has no file in src/content/programs`);
+      }
+    }
+    if (p.data.also.includes(p.data.program)) {
+      throw new Error(`Project "${p.id}" cross-lists its own program`);
+    }
+    if (p.data.featured && p.data.lifecycle !== 'active') {
+      throw new Error(`Project "${p.id}" is featured but its lifecycle is ${p.data.lifecycle}`);
     }
   }
   return programs.map((entry) => {
@@ -72,6 +96,7 @@ export async function programBlocks(projects: Project[]): Promise<ProgramBlock[]
       (p) => p.data.program === entry.id && p.data.lifecycle !== 'retired',
     );
     if (mine.length === 0) throw new Error(`Program "${entry.id}" has no live projects`);
+    const rest = mine.filter((p) => !p.data.featured);
     const support = entry.data.grants.flatMap((number) => {
       const g = grants.find((x) => x.number === number);
       if (!g) return [];
@@ -83,7 +108,16 @@ export async function programBlocks(projects: Project[]): Promise<ProgramBlock[]
       support,
       projects: mine,
       featured: mine.filter((p) => p.data.featured),
-      rest: mine.filter((p) => !p.data.featured),
+      rest,
+      restByKind:
+        rest.length > SUBHEAD_OVER
+          ? (Object.keys(KIND_LABELS) as Kind[])
+              .map((kind) => ({ kind, projects: rest.filter((p) => p.data.kind === kind) }))
+              .filter((g) => g.projects.length > 0)
+          : [],
+      related: projects.filter(
+        (p) => p.data.also.includes(entry.id) && p.data.lifecycle !== 'retired',
+      ),
     };
   });
 }

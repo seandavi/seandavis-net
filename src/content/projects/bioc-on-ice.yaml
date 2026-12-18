@@ -8,3 +8,4 @@ program: bioconductor
 kind: data
 order: 120
 repos: [seandavi/bioc-on-ice, seandavi/bioconice]
+also: [open-data]

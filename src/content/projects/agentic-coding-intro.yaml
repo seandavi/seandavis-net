@@ -8,3 +8,4 @@ program: teaching
 kind: course
 order: 40
 repos: [seandavi/agentic-coding-intro]
+also: [agents]

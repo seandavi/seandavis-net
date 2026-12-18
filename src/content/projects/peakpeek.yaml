@@ -1,5 +1,5 @@
-name: 'PeakPeek and PeakWhere'
-description: 'Two browser-only tools for ChIP-seq, CUT&RUN, and ATAC-seq peak files, one for quality checks and one for annotation. Both were built by agents from a spec.'
+name: PeakPeek
+description: 'A browser-only quality check for ChIP-seq, CUT&RUN, and ATAC-seq peak files: counts, widths, chromosomes, and per-file problems side by side. Built by agents from a spec.'
 url: https://seandavi.github.io/peakpeek/
 linkLabel: Open
 home: GitHub
@@ -7,4 +7,4 @@ role: created
 program: agents
 kind: app
 order: 75
-repos: [seandavi/peakpeek, seandavi/peakwhere]
+repos: [seandavi/peakpeek]

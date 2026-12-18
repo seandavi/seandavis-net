@@ -1,5 +1,5 @@
 name: FDA Approvals
-description: Robustly check whether a drug is FDA approved.
+description: 'Check whether a drug is FDA approved.'
 url: https://fda-approvals.cancerdatasci.org
 linkLabel: Open
 home: cancerdatasci.org

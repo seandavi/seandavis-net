@@ -1,5 +1,5 @@
 name: 'bioc-website'
-description: 'The next-generation bioconductor.org: a static site fed by a data pipeline over primary sources.'
+description: 'A rebuilt bioconductor.org: a static site fed by a data pipeline over primary sources such as r-universe.'
 url: https://github.com/seandavi/bioc-website
 linkLabel: GitHub
 home: GitHub

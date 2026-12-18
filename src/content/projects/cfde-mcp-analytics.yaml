@@ -8,3 +8,4 @@ program: cfde
 kind: tool
 order: 30
 repos: [seandavi/cfde-mcp-analytics]
+lifecycle: experimental

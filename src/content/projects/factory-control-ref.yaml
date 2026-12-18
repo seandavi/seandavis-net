@@ -8,3 +8,4 @@ program: agents
 kind: tool
 order: 70
 repos: [seandavi/factory-control-ref]
+lifecycle: experimental

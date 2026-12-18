@@ -6,6 +6,6 @@ home: GitHub
 role: created
 program: bioconductor
 kind: infrastructure
-featured: true
-order: 25
+order: 102
 repos: [seandavi/bioc-mcp]
+also: [agents]

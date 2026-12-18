@@ -1,7 +1,8 @@
 name: AI agents for research
 summary: >-
-  Tools for working with coding and writing agents: shared memory, harnesses, MCP servers, and
-  manuscript tooling.
+  Tools for working with coding and writing agents: shared memory, harnesses (the
+  program an agent runs inside), MCP servers (which give an agent access to an outside data
+  source), and manuscript tooling.
 description: >-
   Several of these started as pieces of the other programs and were split out once they were
   useful on their own. They are small, and most are meant to be read and adapted as much as

@@ -8,3 +8,4 @@ program: microbiome
 kind: infrastructure
 order: 40
 repos: [seandavi/nextflow_telemetry]
+also: [open-data]
