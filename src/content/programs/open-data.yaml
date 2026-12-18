@@ -1,0 +1,10 @@
+name: Open data infrastructure
+summary: >-
+  Public biomedical data republished in forms that are easy to query: open Parquet and Iceberg
+  tables on object storage, readable from R, Python, or DuckDB. Most of it runs on
+  cancerdatasci.org.
+description: >-
+  OmicIDX is the center of this: an index of public sequencing metadata from SRA, GEO, and
+  BioProject, refreshed continuously. The rest is the plumbing that makes that kind of resource
+  cheap to run and to read, plus tools for curating metadata from publications.
+order: 20

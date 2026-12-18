@@ -1,0 +1,11 @@
+name: Teaching and training
+summary: >-
+  Courses, workshops, and open books on data science and AI in medicine, and a few tools built
+  for running them.
+description: >-
+  I direct Frontiers of AI in Medicine, a course for medical students at CU Anschutz, and have
+  taught in the Cold Spring Harbor Laboratory Statistical Methods for Functional Genomics course
+  since 2013. Slides for courses and invited talks are at talks.seandavis.net.
+role: Course director, Frontiers of AI in Medicine
+grants: ['R25 CA233429']
+order: 60
