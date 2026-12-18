@@ -1,11 +1,14 @@
 ---
 // A project in the compact list on /projects: one linked name, its facts, one line of description.
-import { metaLine, KIND_LABELS, LIFECYCLE_LABELS, ROLE_LABELS, type Project } from '../lib/projects';
+import { metaLine, sourceUrl, KIND_LABELS, LIFECYCLE_LABELS, ROLE_LABELS, type Project } from '../lib/projects';
 
 interface Props {
   project: Project['data'];
+  /** Name of the program it belongs to, when this row is a cross-listing in another. */
+  from?: string;
 }
-const { project: p } = Astro.props;
+const { project: p, from } = Astro.props;
+const source = sourceUrl(p);
 // Most of the directory is Sean's own work, so a row names the role only when it is something else.
 const bits = [
   KIND_LABELS[p.kind].one,
@@ -22,6 +25,12 @@ const bits = [
   <div class="row-body">
     <p>
       {p.description}
+      {source && (
+        <>
+          {' '}
+          <a class="go" href={source}>Source</a>
+        </>
+      )}
       {p.paper && (
         <>
           {' '}
@@ -35,6 +44,6 @@ const bits = [
         </>
       )}
     </p>
-    <div class="meta">{bits.join(' \u00b7 ')}</div>
+    <div class="meta">{[...bits, ...(from ? [`listed under ${from}`] : [])].join(' \u00b7 ')}</div>
   </div>
 </li>

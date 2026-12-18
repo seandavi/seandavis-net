@@ -1,11 +1,12 @@
 ---
 // A featured project on /projects: name and facts on the left, description on the right.
-import { metaLine, KIND_LABELS, LIFECYCLE_LABELS, ROLE_LABELS, type Project } from '../lib/projects';
+import { metaLine, sourceUrl, KIND_LABELS, LIFECYCLE_LABELS, ROLE_LABELS, type Project } from '../lib/projects';
 
 interface Props {
   project: Project['data'];
 }
 const { project: p } = Astro.props;
+const source = sourceUrl(p);
 const bits = [KIND_LABELS[p.kind].one, ...(p.role ? [ROLE_LABELS[p.role]] : []), ...metaLine(p)];
 ---
 
@@ -35,6 +36,12 @@ const bits = [KIND_LABELS[p.kind].one, ...(p.role ? [ROLE_LABELS[p.role]] : []),
   <p class="desc">
     {p.description}{' '}
     <a class="go" href={p.url}>{p.linkLabel}</a>
+    {source && (
+      <>
+        {' '}
+        <a class="go" href={source}>Source</a>
+      </>
+    )}
     {p.paper && (
       <>
         {' '}

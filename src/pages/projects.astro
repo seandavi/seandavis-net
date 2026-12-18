@@ -7,6 +7,7 @@ import { liveProjects, programBlocks, KIND_LABELS, type Kind } from '../lib/proj
 
 const projects = await liveProjects();
 const programs = await programBlocks(projects);
+const programCount = programs.filter((b) => !b.program.shelf).length;
 const retired = projects.filter((p) => p.data.lifecycle === 'retired');
 
 // Only the kinds that occur get a filter button, in KIND_LABELS order.
@@ -24,29 +25,32 @@ const kinds = (Object.keys(KIND_LABELS) as Kind[])
 
     <section class="dir-head">
       <div class="sec-head">
-        <h2>Projects</h2>
+        <h1>Projects</h1>
         <div class="note">
-          {projects.length} projects in {programs.length} programs: software, data resources,
+          {projects.length} projects in {programCount} programs: software, data resources,
           hosted tools, courses, and writing. Everything listed is public.
         </div>
       </div>
       <nav class="jump" aria-label="Programs">
         {programs.map(({ slug, program, projects: all }) => (
-          <a href={`#${slug}`}>{program.name} <span class="n">{all.length}</span></a>
+          <a href={`#${slug}`}>{program.name} <span class="n" data-total={all.length}>{all.length}</span></a>
         ))}
       </nav>
       {/* Hidden until the script below runs: without JavaScript every entry shows. */}
-      <div class="filter" role="group" aria-label="Filter by kind" hidden>
-        <button type="button" data-kind="" aria-pressed="true">Everything</button>
+      <fieldset class="filter" hidden>
+        <legend>Show</legend>
+        <label><input type="radio" name="kind" value="" checked /><span class="t">Everything</span></label>
         {kinds.map(({ kind, n }) => (
-          <button type="button" data-kind={kind} aria-pressed="false">
-            {KIND_LABELS[kind].many} <span class="n">{n}</span>
-          </button>
+          <label>
+            <input type="radio" name="kind" value={kind} />
+            <span class="t">{KIND_LABELS[kind].many}</span> <span class="n">{n}</span>
+          </label>
         ))}
-      </div>
+      </fieldset>
+      <p class="filter-status" role="status" aria-live="polite"></p>
     </section>
 
-    {programs.map(({ slug, program, support, featured, rest }) => (
+    {programs.map(({ slug, program, support, featured, rest, restByKind, related }) => (
       <section id={slug} class="program">
         <div class="sec-head">
           <h2>{program.name}</h2>
@@ -64,17 +68,39 @@ const kinds = (Object.keys(KIND_LABELS) as Kind[])
         </div>
         <div class="about-program">
           <p>{program.summary}</p>
-          {program.description && <p>{program.description}</p>}
+          {program.description && <p class="more">{program.description}</p>}
         </div>
         {featured.length > 0 && (
           <div class="catalog">
             {featured.map((p) => <ProjectEntry project={p.data} />)}
           </div>
         )}
-        {rest.length > 0 && (
-          <ul class="rows">
-            {rest.map((p) => <ProjectRow project={p.data} />)}
-          </ul>
+        {restByKind.length > 0
+          ? restByKind.map(({ kind, projects: group }) => (
+              <div class="kind-group">
+                <h3 class="subhead">{KIND_LABELS[kind].many}</h3>
+                <ul class="rows">
+                  {group.map((p) => <ProjectRow project={p.data} />)}
+                </ul>
+              </div>
+            ))
+          : rest.length > 0 && (
+              <ul class="rows">
+                {rest.map((p) => <ProjectRow project={p.data} />)}
+              </ul>
+            )}
+        {related.length > 0 && (
+          <div class="kind-group related">
+            <h3 class="subhead">Also relevant, from other programs</h3>
+            <ul class="rows">
+              {related.map((p) => (
+                <ProjectRow
+                  project={p.data}
+                  from={programs.find((b) => b.slug === p.data.program)!.program.name}
+                />
+              ))}
+            </ul>
+          </div>
         )}
       </section>
     ))}
@@ -103,29 +129,56 @@ const kinds = (Object.keys(KIND_LABELS) as Kind[])
   </div>
 
   <script>
-    // Kind filter. Entries carry data-kind; a program whose entries are all
-    // filtered out is hidden too, along with its jump link.
+    // Kind filter. Entries carry data-kind. A program (or a kind subgroup) whose
+    // entries are all filtered out is hidden, along with its jump link; the jump
+    // counts follow the filter, and the choice is kept in ?kind= so it can be shared.
     const filter = document.querySelector<HTMLElement>('.filter');
     if (filter) {
       filter.hidden = false;
-      const buttons = [...filter.querySelectorAll<HTMLButtonElement>('button')];
+      const radios = [...filter.querySelectorAll<HTMLInputElement>('input[name="kind"]')];
+      const status = document.querySelector<HTMLElement>('.filter-status');
+
       const apply = (kind: string) => {
-        for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.kind === kind));
+        let total = 0;
+        const chosen = radios.find((r) => r.value === kind);
+        const label = chosen?.parentElement?.querySelector('.t')?.textContent ?? '';
         for (const section of document.querySelectorAll<HTMLElement>('section.program')) {
           let shown = 0;
           for (const el of section.querySelectorAll<HTMLElement>('[data-kind]')) {
             el.hidden = kind !== '' && el.dataset.kind !== kind;
-            if (!el.hidden) shown += 1;
+            // Cross-listed rows are shown but belong to another program's count.
+            if (!el.hidden && !el.closest('.related')) shown += 1;
           }
-          section.hidden = shown === 0;
-          // The program's prose describes the whole program, so it shows only unfiltered.
-          const about = section.querySelector<HTMLElement>('.about-program');
-          if (about) about.hidden = kind !== '';
+          for (const group of section.querySelectorAll<HTMLElement>('.kind-group')) {
+            group.hidden = !group.querySelector('[data-kind]:not([hidden])');
+          }
+          section.hidden = !section.querySelector('[data-kind]:not([hidden])');
+          const more = section.querySelector<HTMLElement>('.about-program .more');
+          if (more) more.hidden = kind !== '';
           const link = document.querySelector<HTMLElement>(`.jump a[href="#${section.id}"]`);
-          if (link) link.hidden = shown === 0;
+          if (link) {
+            link.hidden = section.hidden;
+            const n = link.querySelector<HTMLElement>('.n');
+            if (n) n.textContent = String(kind === '' ? n.dataset.total : shown);
+          }
+          if (section.id !== 'retired') total += shown;
         }
+        if (status) {
+          status.textContent = kind === '' ? '' : `${total} shown: ${label.toLowerCase()}.`;
+        }
+        const url = new URL(location.href);
+        if (kind === '') url.searchParams.delete('kind');
+        else url.searchParams.set('kind', kind);
+        history.replaceState(null, '', url);
       };
-      for (const b of buttons) b.addEventListener('click', () => apply(b.dataset.kind ?? ''));
+
+      for (const r of radios) r.addEventListener('change', () => apply(r.value));
+      const initial = new URL(location.href).searchParams.get('kind') ?? '';
+      const match = initial === '' ? undefined : radios.find((r) => r.value === initial);
+      if (match) {
+        match.checked = true;
+        apply(initial);
+      }
     }
   </script>
 </Base>
